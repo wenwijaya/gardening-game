@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sunpetal Garden — a tiny gardening game</title>
+<link rel="stylesheet" href="css/garden.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="title-block">
+      <h1>Sunpetal Garden</h1>
+      <p id="subtitle">Plant it. Water it. Watch it grow.</p>
+    </div>
+    <div id="season-calendar" aria-label="Season calendar">
+      <div class="season-chip" data-season="spring"><span class="season-emoji">🌱</span><span class="season-name">Spring</span><span class="season-star">★ Sunberry</span></div>
+      <div class="season-chip" data-season="summer"><span class="season-emoji">☀️</span><span class="season-name">Summer</span><span class="season-star">★ Moonmelon</span></div>
+      <div class="season-chip" data-season="autumn"><span class="season-emoji">🍂</span><span class="season-name">Autumn</span><span class="season-star">★ Starcarrot</span></div>
+      <div class="season-chip" data-season="winter"><span class="season-emoji">❄️</span><span class="season-name">Winter</span><span class="season-star">★ Cloudbean</span></div>
+    </div>
+    <div id="day-coins">
+      <div id="day-label">Day 1 · Spring</div>
+      <div id="coins-label">🪙 20 coins</div>
+      <div id="goal-label">Season goal: earn 120 🪙</div>
+    </div>
+  </header>
+
+  <div id="middle">
+    <aside id="sidebar">
+      <section id="seed-satchel" class="panel">
+        <h2>Seed Satchel</h2>
+        <p class="hint">Click a seed, then click a bed to plant. Keys 1–4.</p>
+        <div id="seed-list"></div>
+        <button id="buy-seeds" class="btn">Buy seed pack · 5 🪙</button>
+      </section>
+
+      <section id="tool-belt" class="panel">
+        <h2>Tool Belt</h2>
+        <div id="tool-list">
+          <button class="tool-btn" data-tool="seed" id="tool-seed">🌱 Seeds</button>
+          <button class="tool-btn" data-tool="can" id="tool-can">🚿 Watering Can</button>
+          <button class="tool-btn" data-tool="hand" id="tool-hand">✋ Harvest Hand</button>
+        </div>
+        <div id="can-meter">
+          <span id="can-label">Can water</span>
+          <div id="can-bar"><div id="can-fill"></div></div>
+          <span id="can-count">12 / 12</span>
+        </div>
+        <p class="hint">Click the pond in the garden to refill the can. Key R refills too.</p>
+        <p id="hand-label">In hand: Watering Can</p>
+      </section>
+
+      <section id="harvest-basket" class="panel">
+        <h2>Harvest Basket</h2>
+        <div id="basket-list"></div>
+        <div id="basket-total">Basket value: 0 🪙</div>
+        <button id="sell-basket" class="btn">Sell Harvest</button>
+      </section>
+    </aside>
+
+    <main id="garden-wrap">
+      <canvas id="garden" width="960" height="600"></canvas>
+      <div id="action-bar">
+        <button id="end-day" class="btn big">🌙 End Day (Space)</button>
+        <button id="sound-toggle" class="btn">🔊 Sound: on</button>
+        <span id="message">Welcome to Sunpetal Garden! Plant a seed to begin.</span>
+      </div>
+      <p id="help-line">Click a bed to use the tool in hand · Watered soil stays damp into tomorrow · Ripe crops sparkle — harvest them with the hand · The season's ★ crop sells for +50%.</p>
+    </main>
+  </div>
+</div>
+<script src="js/crops.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/garden.js"></script>
+<script src="js/render.js"></script>
+<script src="js/input.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
